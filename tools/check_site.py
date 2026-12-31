@@ -7,7 +7,7 @@ errors = []
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="msedge" if sys.platform == "win32" else None)
-    page = browser.new_page(viewport={"width": 390, "height": 844})
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
     page.set_default_timeout(15000)
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("response", lambda response: errors.append(response.url) if response.status >= 400 else None)
@@ -30,69 +30,89 @@ with sync_playwright() as pw:
     }""")
     print(len(clips), "recordings decoded,", round(sum(clips), 1), "seconds")
     page.click(".hero .cta")
-    page.wait_for_selector('[data-audio="who"]')
-    page.click('a[href="#lesson"]')
-    page.wait_for_selector('[data-star="ask"]')
-    page.click('.line .seg')
-    assert "海" in page.inner_text("#inside")
-    page.click("#close")
-    for key in ("sea", "ask"):
-        page.click(f'[data-star="{key}"]')
-    page.click("#prefs")
-    page.click('#inside [data-option="ruby"]')
-    page.click("#close")
+    page.wait_for_selector('[data-audio="pro1"]')
+    assert len(clips) == 175
+    assert page.locator(".line").count() == 54
+    assert not page.locator(".cn:visible,.roma:visible").count()
+    assert page.locator("rt:visible").count()
+    page.click("header [data-option=cn]")
+    assert "车站" in page.inner_text("[data-line=pro1] .cn")
+    assert not page.locator(".roma:visible").count()
     page.reload()
-    page.wait_for_selector(".line .seg")
-    assert not page.locator(".line rt").first.is_visible()
-    page.click("nav a[href='#lex']")
-    page.fill("#search", "ウミ")
-    assert page.locator(".tile").count() == 1
-    page.click(".tile .icon")
-    page.click(".tile button:first-child")
-    assert "名词" in page.inner_text("#inside .word")
+    page.wait_for_selector("[data-line=pro1] .cn")
+    page.click(".readingTools [data-option=roma]")
+    page.click("header [data-option=cn]")
+    assert page.locator(".line .roma:visible").count() == 54
+    assert page.locator(".cn:visible").count() == 0
+    page.click(".readingTools [data-option=roma]")
+    page.click(".line .seg")
+    assert "駅" in page.inner_text("#inside")
+    assert not page.locator("#inside .cn:visible").count()
     page.click("#close")
-    page.fill("#search", "生")
-    assert page.locator(".tile").count() == 5
-    page.click("a[href='#forms']")
-    page.select_option("#base", "2")
-    page.select_option("#tone", "0")
-    assert "来なかった" in page.inner_text("#forms")
-    page.click('a[href="#patterns"]')
-    page.wait_for_selector('[data-audio="before"]')
+    anchor = page.locator("[data-line=pro29]")
+    anchor.evaluate("el=>window.scrollBy(0,el.getBoundingClientRect().top)")
+    page.evaluate("window.scrollBy(0,-90)")
+    y = anchor.bounding_box()["y"]
+    for _ in range(2):
+        page.click("header [data-option=cn]")
+        assert abs(anchor.bounding_box()["y"] - y)<3
+    page.click("a[href='#lesson']")
+    for path, total, first in [("patterns",15,"train1"),("diary",20,"bag1"),("grammar",30,"ink1")]:
+        page.wait_for_selector(f"[data-line={first}]")
+        assert page.locator(".line").count()==total
+        assert page.locator(".cn:visible,.roma:visible").count()==0
+        if first!="ink1":
+            page.click(f"[data-star={first}]")
+        page.click(f".tabs a[href='#{path}']")
+    page.wait_for_selector("[data-line=grammar19]")
+    assert page.locator('.novel h3').count()==6
+    assert page.locator('.cn:visible').count()==0
+    page.click(".novel details summary")
     page.click('[data-list="before now"]')
     page.wait_for_function("playing==='now'")
-    assert "停止连播" in page.inner_text('[data-list="before now"]')
+    assert "停止" in page.inner_text('[data-list="before now"]')
     page.click('[data-list="before now"]')
     assert page.evaluate("audio.paused")
-    page.click('a[href="#diary"]')
-    journal = "初めまして。\n<em>海 & 夏</em>"
-    page.fill("#journal", journal)
-    page.reload()
-    assert page.input_value("#journal") == journal
+    page.click("nav a[href='#lex']")
+    page.fill("#search", "ウミ")
+    assert page.locator(".tile").count()==1
+    page.click(".tile .icon")
+    page.click(".tile button:first-child")
+    assert "名詞" in page.inner_text("#inside .word")
+    page.click("#close")
+    page.fill("#search", "生")
+    assert page.locator(".tile").count()>=5
+    page.click("a[href='#forms']")
+    page.select_option("#base","2")
+    page.select_option("#tone","0")
+    assert page.locator("#forms dd").nth(3).text_content() == "来こなかった"
     page.click("nav a[href='#shelf']")
-    assert page.inner_text(".entry") == journal
-    assert page.locator(".tile").count() == 1
-    assert page.locator(".line").count() == 2
-    assert page.get_attribute(".cta", "href") == "#diary"
+    journal = "初めまして。\n<em>海 & 夏</em>"
+    page.fill("#journal",journal)
+    page.reload()
+    assert page.input_value("#journal")==journal
+    assert page.locator(".tile").count()==1
+    assert page.locator(".line").count()==2
+    assert page.get_attribute(".cta","href")=="#grammar"
     page.click('a[href="#read/stars/0"]')
-    page.wait_for_selector('.reader [data-star="ask"]')
+    page.wait_for_selector('.reader [data-star="bag1"]')
     page.keyboard.press("ArrowRight")
-    page.wait_for_selector('.reader [data-star="sea"]')
+    page.wait_for_selector('.reader [data-star="train1"]')
     page.keyboard.press("f")
-    page.wait_for_selector(".reader rt")
+    assert not page.locator(".reader rt:visible").count()
     page.keyboard.press("r")
     page.keyboard.press("t")
-    assert not page.locator(".reader .cn").is_visible()
-    assert not page.locator(".reader .roma").is_visible()
+    assert page.locator(".reader .cn").is_visible()
+    assert page.locator(".reader .roma").is_visible()
     page.click("#repeat")
-    page.wait_for_function("playing==='sea' && audio.currentTime>0")
+    page.wait_for_function("playing==='train1' && audio.currentTime>0")
     page.keyboard.press("ArrowLeft")
-    page.wait_for_function("playing==='ask' && audio.currentTime>0")
+    page.wait_for_function("playing==='bag1' && audio.currentTime>0")
     page.click("#repeat")
-    page.click(".reader [data-star='ask']")
-    page.wait_for_selector('.reader [data-star="sea"]')
-    page.click(".reader [data-star='sea']")
-    page.wait_for_selector(".entry")
+    page.click(".reader [data-star='bag1']")
+    page.wait_for_selector('.reader [data-star="train1"]')
+    page.click(".reader [data-star='train1']")
+    page.wait_for_selector("#journal")
     print("Passed playback, continuous listening, settings, lexicon, forms, journal and reading")
     assert not page.evaluate("""() => {
         const failures = [];

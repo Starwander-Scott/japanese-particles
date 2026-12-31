@@ -177,3 +177,38 @@ hr{border:0;border-top:1px solid var(--hair)}
  .icon{width:35px;height:35px}.tabs a{font-size:12px}
  .hero{min-height:315px}.edition .row{flex-wrap:wrap}
 }
+
+/* Japanese edition: compact text, shared audio and translation controls */
+:root{--jp:"Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif}
+body{font-family:var(--jp)}
+.tools,.chapter,.readingTools{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tools button,.readingTools button{color:var(--blue);font-size:14px;border:1px solid #c8d6d9;border-radius:24px;padding:7px 14px}
+
+nav{gap:clamp(12px,2.5vw,46px)}
+.novel{width:min(94%,960px);margin-top:22px}
+.chapter img{width:31%;height:120px;object-fit:cover;border-radius:10px}
+.chapter h1{font-size:clamp(26px,3vw,38px);margin:5px 0}
+.chapter small{letter-spacing:.08em}
+.novel .tabs{margin:14px 0 0}
+.novel .tabs a{padding:8px 2px}
+.readingTools .switches{margin:0;justify-content:start}
+.readingTools{margin:14px 0;font-size:14px}
+.readingTools button{padding:4px 13px}
+.novel .group{margin:16px 0 4px;padding-bottom:5px;border-bottom:1px solid #b8cdd1}
+.novel .group h2{font-size:19px;letter-spacing:.1em}
+.novel .line{margin:0;padding:4px 2px;background:none;border:0;border-bottom:1px solid #24384d0e;border-radius:0;scroll-margin-block:120px}
+.novel .line:hover,.novel .line.speaking{background:#e7f1f3}
+.novel .line.speaking{box-shadow:inset 3px 0 var(--blue)}
+.novel .line .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.novel .line .jp{font:500 clamp(18px,1.85vw,21px)/1.95 var(--jp);letter-spacing:.02em}
+.novel .line .actions{position:static;padding:0;align-self:center;gap:1px}
+.novel .line .icon{height:34px;width:34px}
+.novel .line .icon:not(.active,[aria-pressed=true]){color:#658092}
+.novel .line small{display:inline-block;vertical-align:middle;font-size:12px;letter-spacing:.02em;padding:1px 7px;margin:0 9px 3px 0;line-height:1.7;border-radius:4px;background:#e1eef0;color:#146279}
+.novel .line .roma,.novel .line .cn{font-size:16px;line-height:1.55;padding:1px 60px 4px 0}
+.cn{font-family:"Microsoft YaHei",sans-serif}
+.novel h3{margin:34px 0 6px}.novel p{margin:6px 0}
+body:not(.no-cn) .novel dd .cn{display:block}
+.parse{line-height:2.25}.selected{background:#ffe0a9}.definition{margin-top:10px}
+.seg{vertical-align:baseline;max-width:100%}
+.no-space .seg+.seg{margin-left:0}

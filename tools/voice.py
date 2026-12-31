@@ -5,13 +5,14 @@ import re
 import edge_tts
 
 root = Path(__file__).resolve().parents[1] / "public"
-voices = dict(m="ja-JP-KeitaNeural", r="ja-JP-KeitaNeural", a="ja-JP-NanamiNeural")
+voices = dict(b="ja-JP-NanamiNeural", n="ja-JP-KeitaNeural", m="ja-JP-KeitaNeural", r="ja-JP-KeitaNeural", a="ja-JP-NanamiNeural")
 async def render(record, limit):
     key, voice, jp, *rest = record.split("|")
     path = root / "audio" / (key + ".mp3")
     if path.exists() and path.stat().st_size > 1500:
         return
     text = rest[3] if len(rest)>3 else re.sub(r"\[.*?\]|/", "", jp)
+    text = text.replace("陳夏", "チェン シア").replace("青凪町", "あおなぎちょう").replace("海野", "うみの").replace("葵", "あおい").replace("蓮", "れん")
     async with limit:
         for i in range(3):
             try:
