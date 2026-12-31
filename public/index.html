@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>言の葉 Kotonoha ｜ 青凪町的日语课</title>
+<meta name="description" content="从一句初次见面开始，和陈夏一起在海滨小镇青凪町学日语。故事听读、振假名、语块拆解与随身词典。">
+<link rel="stylesheet" href="style.css">
+<script src="lines.js" defer></script>
+<script src="book.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="bar">
+<a href="#home" class="brand"><svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true"><circle cx="22" cy="21" r="18" fill="#ef724a"/><path d="M1 29Q12 18 23 24T44 23V44H1" fill="#f9f8f3"/><path d="M3 30Q12 22 22 28T41 27M7 36Q14 30 22 34T37 34" stroke="#1d6b8a" stroke-width="3" fill="none"/></svg><span lang="ja">言の葉<small>KOTONOHA</small></span></a>
+<nav><a href="#home">首页</a><a href="#course">课程</a><a href="#story">故事</a><a href="#lex">词典</a><a href="#shelf">收藏</a></nav>
+<button id="prefs" onclick="prefs()">阅读设置</button>
+</div></header>
+<main id="main"></main>
+<footer><span>言の葉　／　青凪町</span><a href="#kana">五十音</a><a href="particles.html">助词讲义 ↗</a><a href="#about">使用说明</a></footer>
+<dialog id="panel"><button id="close" onclick="panel.close()" aria-label="关闭">×</button><div id="inside"></div></dialog>
+<div id="notice" role="status"></div>
+</body></html>
